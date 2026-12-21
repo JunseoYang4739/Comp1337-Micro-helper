@@ -21,10 +21,10 @@ an instruction pointer, an instruction store and a stack pointer.
 | `7` | `PRT0` | None | Print R0 in hexadecimal. | 1 |
 | `8` | `JZ` | Address | Jump to the specified address if R0 equals zero. | 2 |
 | `9` | `JNZ` | Address | Jump to the specified address if R0 does not equal zero. | 2 |
-| `A` | `LDI0` | Value | Load an immediate value into R0. | 2 |
-| `B` | `LDI1` | Value | Load an immediate value into R1. | 2 |
-| `C` | `LDR0` | Address | Load the value at the specified memory address into R0. | 2 |
-| `D` | `LDR1` | Address | Load the value at the specified memory address into R1. | 2 |
+| `A` | `LI0` | Value | Load an immediate value into R0. | 2 |
+| `B` | `LI1` | Value | Load an immediate value into R1. | 2 |
+| `C` | `LFA0` | Address | Load the value at the specified memory address into R0. | 2 |
+| `D` | `LFA1` | Address | Load the value at the specified memory address into R1. | 2 |
 | `E` | `PUSH` | Register | Push the specified register's value onto the stack. | 2 |
 | `F` | `POP` | Register | Pop the stack's top value into the specified register. | 2 |
 

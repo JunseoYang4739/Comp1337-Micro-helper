@@ -6,10 +6,7 @@
 
 #define MAX_EXEC 0xFFFF
 
-/**
- * Makes a new vm object
- * O(1)
- */
+
 VM vmNew(void) {
     VM vm = malloc(sizeof(*vm));
     
@@ -21,29 +18,25 @@ VM vmNew(void) {
     return vm;
 }
 
-/**
- * Frees a vm object
- * O(1)
- */
+
 void vmFree(VM vm) {
     free(vm->registers);
     free(vm->instructions);
     free(vm);
 }
 
-/**
- * Sets a given register to a value
- * O(1)
- */
+
 void vmSetRegister(VM vm, Register reg, int value) {
     value = value & 0xF;
     vm->registers[reg] = value;
 }
 
+
 void vmSetAddress(VM vm, int address, int value) {
     value = value & 0xF;
     vm->instructions[address] = value;
 }
+
 
 void vmLoadProgram(VM vm, char *filename) {
     FILE *file = fopen(filename, "r");
@@ -61,6 +54,7 @@ void vmLoadProgram(VM vm, char *filename) {
 
     fclose(file);
 }
+
 
 void vmDoInstruction(VM vm, int instruction, int next) {
     switch (instruction) {
@@ -130,7 +124,9 @@ void vmDoInstruction(VM vm, int instruction, int next) {
     }
  }   
 
+
 int execProgram(VM vm) {
+    // array of how many bytes the instructions take. instructionBytes[0] takes 1 byte
     int instructionBytes[0x10] = {1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2};
 
     int i = 0;

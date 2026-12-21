@@ -63,7 +63,7 @@ void LFA0(VM vm, int src) {
 }
 
 void LFA1(VM vm, int src) {
-    vmSetRegister(vm, R0, vm->instructions[src]);
+    vmSetRegister(vm, R1, vm->instructions[src]);
 }
 
 void push(VM vm, Register reg) {
